@@ -12,7 +12,7 @@ export default async function handler(
   }
 
   try {
-    await serverAuth(req);
+    await serverAuth(req, res);
 
     const movies = await prisma.movie.findMany();
     return res.status(200).json(movies);
